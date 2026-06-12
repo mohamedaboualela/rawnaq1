@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAWNAQ COSMO — عناية السيدات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:#FDF0F4;color:#4B1528;direction:rtl}
+:root{
+  --rose:#C0456E;
+  --rose-light:#FBEAF0;
+  --rose-deep:#7A2042;
+  --blush:#F4C0D1;
+  --cream:#FDF8FA;
+  --text-dark:#3D1020;
+  --text-mid:#72243E;
+  --text-soft:#993556;
+}
+
+/* NAV */
+nav{
+  background:#fff;
+  border-bottom:1px solid #F4C0D1;
+  padding:1rem 2rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo-text{font-size:1.5rem;font-weight:700;color:var(--rose-deep);letter-spacing:1px}
+.logo-sub{font-size:0.6rem;color:var(--rose);letter-spacing:3px;text-transform:uppercase;display:block;margin-top:-4px}
+nav ul{list-style:none;display:flex;gap:1.5rem}
+nav ul a{text-decoration:none;color:var(--text-mid);font-size:0.9rem;font-weight:500;transition:color 0.2s}
+nav ul a:hover{color:var(--rose-deep)}
+.nav-btns{display:flex;gap:8px;align-items:center}
+.cart-btn{background:var(--rose);color:#fff;border:none;border-radius:50px;padding:0.45rem 1rem;font-family:'Tajawal',sans-serif;font-size:0.85rem;cursor:pointer;transition:background 0.2s}
+.cart-btn:hover{background:var(--rose-deep)}
+.admin-btn{background:var(--rose-deep);color:#fff;border:none;border-radius:50px;padding:0.45rem 1rem;font-family:'Tajawal',sans-serif;font-size:0.85rem;cursor:pointer;transition:background 0.2s}
+.admin-btn:hover{background:#5a1530}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,#FDF0F4 0%,#FBEAF0 50%,#F4C0D1 100%);
+  padding:4rem 2rem 3rem;
+  text-align:center;
+}
+.hero h1{font-size:2.8rem;color:var(--rose-deep);font-weight:700;line-height:1.2;margin-bottom:0.8rem}
+.hero h1 span{color:var(--rose);font-style:italic}
+.hero p{font-size:1.05rem;color:var(--text-mid);max-width:500px;margin:0 auto 1.8rem;line-height:1.7}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--rose-deep);color:#fff;border:none;border-radius:50px;padding:0.75rem 1.8rem;font-family:'Tajawal',sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer;transition:background 0.2s,transform 0.1s}
+.btn-primary:hover{background:var(--rose);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--rose-deep);border:1.5px solid var(--rose-deep);border-radius:50px;padding:0.75rem 1.8rem;font-family:'Tajawal',sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:var(--rose-deep);color:#fff}
+
+/* BADGES BAR */
+.badges-bar{
+  background:#fff;
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  padding:0.85rem 2rem;
+  border-bottom:1px solid #F4C0D1;
+  flex-wrap:wrap;
+}
+.badge-item{display:flex;align-items:center;gap:6px;font-size:0.82rem;color:var(--text-mid);font-weight:500}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--rose);flex-shrink:0}
+
+/* SECTIONS */
+section{padding:2.5rem 2rem}
+.section-title{text-align:center;font-size:1.6rem;color:var(--rose-deep);font-weight:700;margin-bottom:0.3rem}
+.divider{width:50px;height:2px;background:var(--rose);margin:0.5rem auto 1.5rem;border-radius:2px}
+
+/* CATEGORIES */
+.cats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:0.8rem;
+  max-width:750px;
+  margin:0 auto;
+}
+.cat-card{
+  background:#fff;
+  border:1px solid #F4C0D1;
+  border-radius:14px;
+  padding:1.2rem 0.8rem;
+  text-align:center;
+  cursor:pointer;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.cat-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(192,69,110,0.12)}
+.cat-icon{font-size:1.8rem;display:block;margin-bottom:0.4rem}
+.cat-card span:last-child{font-size:0.85rem;font-weight:500;color:var(--text-mid)}
+
+/* PRODUCTS */
+.products-section{background:#fff;padding:2.5rem 2rem}
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:1rem;
+  max-width:900px;
+  margin:0 auto;
+}
+.product-card{
+  background:#FDF8FA;
+  border:1px solid #F4C0D1;
+  border-radius:14px;
+  overflow:hidden;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(192,69,110,0.12)}
+.product-img{
+  background:linear-gradient(135deg,#FBEAF0,#F4C0D1);
+  height:155px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.8rem;
+  position:relative;
+}
+.badge-new{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:var(--rose);
+  color:#fff;
+  font-size:0.65rem;
+  padding:2px 8px;
+  border-radius:50px;
+  font-weight:700;
+}
+.product-info{padding:0.85rem}
+.product-name{font-size:0.88rem;font-weight:700;color:var(--text-dark);margin-bottom:2px}
+.product-brand{font-size:0.72rem;color:var(--text-soft);margin-bottom:5px}
+.product-price{font-size:1.05rem;font-weight:700;color:var(--rose)}
+.product-old{font-size:0.75rem;text-decoration:line-through;color:#bbb;margin-right:3px}
+.stars{color:#D4537E;font-size:0.72rem;margin-bottom:4px}
+.add-btn{
+  width:100%;
+  margin-top:7px;
+  background:#25D366;
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  padding:0.48rem;
+  font-family:'Tajawal',sans-serif;
+  font-size:0.82rem;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.add-btn:hover{background:#1da851}
+
+/* TESTIMONIALS */
+.testi-section{background:#FBEAF0;padding:2.5rem 2rem}
+.testi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:0.9rem;
+  max-width:900px;
+  margin:0 auto;
+}
+.testi-card{background:#fff;border-radius:14px;padding:1.1rem;border:1px solid #F4C0D1}
+.testi-top{display:flex;align-items:center;gap:8px;margin-bottom:0.6rem}
+.testi-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,#F4C0D1,#D4537E);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:0.88rem;flex-shrink:0;
+}
+.testi-name{font-weight:700;font-size:0.87rem;color:var(--text-dark)}
+.testi-loc{font-size:0.71rem;color:var(--text-soft)}
+.testi-text{font-size:0.82rem;color:var(--text-mid);line-height:1.6}
+
+/* NEWSLETTER */
+.newsletter{background:#fff;padding:2.5rem 2rem;text-align:center;border-top:1px solid #F4C0D1}
+.newsletter-form{
+  display:flex;gap:0.5rem;max-width:420px;
+  margin:1.2rem auto 0;flex-wrap:wrap;justify-content:center;
+}
+.newsletter-form input{
+  flex:1;min-width:200px;
+  border:1.5px solid #F4C0D1;border-radius:50px;
+  padding:0.65rem 1.2rem;
+  font-family:'Tajawal',sans-serif;font-size:0.88rem;
+  outline:none;text-align:right;direction:rtl;
+  transition:border-color 0.2s;
+}
+.newsletter-form input:focus{border-color:var(--rose)}
+
+/* FOOTER */
+footer{background:var(--rose-deep);color:rgba(255,255,255,0.85);padding:2rem;text-align:center}
+.footer-logo{font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:0.2rem}
+.footer-tagline{font-size:0.75rem;letter-spacing:2px;opacity:0.6;text-transform:uppercase;margin-bottom:1.3rem}
+.footer-links{display:flex;gap:1.3rem;justify-content:center;margin-bottom:0.9rem;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.82rem;transition:color 0.2s}
+.footer-links a:hover{color:#fff}
+footer p{font-size:0.72rem;opacity:0.5}
+
+/* ADMIN OVERLAY */
+.admin-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+}
+.admin-overlay.open{display:flex}
+.admin-panel{
+  background:#fff;
+  border-radius:18px;
+  width:92%;
+  max-width:660px;
+  max-height:90vh;
+  overflow-y:auto;
+  direction:rtl;
+}
+.admin-header{
+  background:var(--rose-deep);
+  color:#fff;
+  padding:1rem 1.5rem;
+  border-radius:18px 18px 0 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+.admin-header h2{font-size:1.1rem;font-weight:700}
+.close-btn{background:none;border:none;color:#fff;font-size:1.6rem;cursor:pointer;line-height:1;padding:0 4px}
+.admin-body{padding:1.5rem}
+
+.admin-tabs{display:flex;margin-bottom:1.2rem;border:1px solid #F4C0D1;border-radius:10px;overflow:hidden}
+.tab-btn{
+  flex:1;padding:0.6rem;border:none;background:#fff;
+  color:var(--text-mid);font-family:'Tajawal',sans-serif;
+  font-size:0.85rem;font-weight:500;cursor:pointer;
+  border-left:1px solid #F4C0D1;transition:all 0.2s;
+}
+.tab-btn:first-child{border-left:none}
+.tab-btn.active{background:var(--rose-deep);color:#fff}
+
+.admin-section{display:none}
+.admin-section.active{display:block}
+
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:0.82rem;font-weight:700;color:var(--text-mid);margin-bottom:5px}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  border:1.5px solid #F4C0D1;
+  border-radius:10px;
+  padding:0.6rem 0.9rem;
+  font-family:'Tajawal',sans-serif;
+  font-size:0.87rem;
+  outline:none;
+  direction:rtl;
+  color:var(--text-dark);
+  background:#fff;
+  transition:border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--rose)}
+.form-group textarea{resize:vertical;min-height:70px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+
+.save-btn{
+  width:100%;background:var(--rose-deep);color:#fff;
+  border:none;border-radius:50px;padding:0.75rem;
+  font-family:'Tajawal',sans-serif;font-size:0.95rem;font-weight:700;
+  cursor:pointer;margin-top:0.5rem;transition:background 0.2s;
+}
+.save-btn:hover{background:var(--rose)}
+
+.success-msg{
+  background:#EAF3DE;color:#3B6D11;
+  border:1px solid #C0DD97;border-radius:10px;
+  padding:0.65rem 1rem;font-size:0.85rem;
+  margin-top:0.9rem;display:none;text-align:center;
+}
+
+.prod-list-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.65rem 0.9rem;
+  border:1px solid #F4C0D1;border-radius:10px;
+  margin-bottom:0.5rem;background:#FDF8FA;
+}
+.prod-list-name{font-size:0.87rem;font-weight:700;color:var(--text-dark)}
+.prod-list-price{font-size:0.82rem;color:var(--rose);font-weight:700}
+.del-btn{
+  background:#FCEBEB;color:#A32D2D;
+  border:1px solid #F7C1C1;border-radius:8px;
+  padding:0.3rem 0.75rem;
+  font-family:'Tajawal',sans-serif;font-size:0.75rem;
+  cursor:pointer;transition:background 0.2s;
+}
+.del-btn:hover{background:#F7C1C1}
+
+.emoji-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.emoji-opt{
+  font-size:1.4rem;cursor:pointer;
+  padding:5px 7px;border-radius:9px;
+  border:2px solid transparent;transition:border-color 0.15s;
+}
+.emoji-opt:hover{border-color:#F4C0D1}
+.emoji-opt.sel{border-color:var(--rose);background:#FBEAF0}
+
+/* LOGIN */
+.login-box{max-width:340px;margin:0 auto;text-align:center;padding:0.5rem 0}
+.login-box h3{color:var(--rose-deep);margin-bottom:1rem;font-size:1.1rem}
+.login-input{
+  width:100%;border:1.5px solid #F4C0D1;border-radius:10px;
+  padding:0.65rem 1.1rem;font-family:'Tajawal',sans-serif;
+  font-size:0.9rem;margin-bottom:0.7rem;
+  direction:rtl;text-align:right;outline:none;
+  transition:border-color 0.2s;
+}
+.login-input:focus{border-color:var(--rose)}
+.login-btn{
+  width:100%;background:var(--rose-deep);color:#fff;
+  border:none;border-radius:50px;padding:0.75rem;
+  font-family:'Tajawal',sans-serif;font-size:0.95rem;
+  cursor:pointer;font-weight:700;transition:background 0.2s;
+}
+.login-btn:hover{background:var(--rose)}
+.login-err{color:#A32D2D;font-size:0.82rem;margin-top:0.5rem;display:none}
+.login-hint{font-size:0.73rem;color:var(--text-soft);margin-top:0.9rem}
+
+.empty-state{
+  text-align:center;padding:2.5rem 1rem;
+  color:var(--text-soft);font-size:0.9rem;
+  border:1.5px dashed #F4C0D1;border-radius:14px;
+}
+
+@media(max-width:600px){
+  nav ul{display:none}
+  .hero h1{font-size:2rem}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="logo-text">RAWNAQ</div>
+    <span class="logo-sub">Cosmo — عناية السيدات</span>
+  </div>
+  <ul>
+    <li><a href="#">الرئيسية</a></li>
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#newsletter">تواصلي</a></li>
+  </ul>
+  <div class="nav-btns">
+    <button class="cart-btn" id="navUserBtn" onclick="openUserAuth()">👤 حسابي</button>
+    <button class="admin-btn" onclick="openAdmin()"> أدمن</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>رونق يعني<br><span>جمال حقيقي</span></h1>
+  <p>منتجات عناية مختارة بعناية لكل سيدة تستحق الأفضل — بشرتك، شعرك، وروحك.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تسوقي الآن </button>
+    <button class="btn-outline">اعرفي أكثر</button>
+  </div>
+</div>
+
+<!-- BADGES -->
+<div class="badges-bar">
+  <span class="badge-item"><span class="badge-dot"></span> شحن سريع لكل مصر</span>
+  <span class="badge-item"><span class="badge-dot"></span> منتجات أصلية 100%</span>
+  <span class="badge-item"><span class="badge-dot"></span> استرداد خلال 14 يوم</span>
+  <span class="badge-item"><span class="badge-dot"></span> دعم على مدار الساعة</span>
+</div>
+
+<!-- CATEGORIES -->
+<section>
+  <h2 class="section-title">تسوقي حسب الفئة</h2>
+  <div class="divider"></div>
+  <div class="cats-grid">
+    <div class="cat-card"><span class="cat-icon">🧴</span><span>البشرة</span></div>
+    <div class="cat-card"><span class="cat-icon">💆‍♀️</span><span>الشعر</span></div>
+    <div class="cat-card"><span class="cat-icon">💄</span><span>ميك آب</span></div>
+    <div class="cat-card"><span class="cat-icon">🌸</span><span>العطور</span></div>
+    <div class="cat-card"><span class="cat-icon">💅</span><span>الأظافر</span></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<div class="products-section" id="products">
+  <h2 class="section-title">منتجاتنا</h2>
+  <div class="divider"></div>
+  <div class="products-grid" id="productsGrid">
+    <div class="empty-state" id="emptyState">لا يوجد منتجات حتى الآن<br>  </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi-section">
+  <h2 class="section-title">عملاء جربو رونق  رونق</h2>
+  <div class="divider"></div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-avatar">م</div>
+        <div><div class="testi-name">منى أحمد</div><div class="testi-loc">القاهرة</div></div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">منتجات رائعة ووصلت بسرعة! بشرتي اتحسنت جداً من وقت ما بدأت أستخدم المنتجات.</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-avatar">س</div>
+        <div><div class="testi-name">سارة محمود</div><div class="testi-loc">الإسكندرية</div></div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">منتجات أصلية وخدمة ممتازة. هطلب تاني بالتأكيد!</p>
+    </div>
+    <div class="testi-card">
+      <div class="testi-top">
+        <div class="testi-avatar">ن</div>
+        <div><div class="testi-name">نور خالد</div><div class="testi-loc">الشرقية</div></div>
+      </div>
+      <div class="stars">★★★★☆</div>
+      <p class="testi-text">شعري اتحسن جداً والفريزة راحت. شكراً رونق ✨</p>
+    </div>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter" id="newsletter">
+  <h2 class="section-title">اشتركي في النشرة البريدية</h2>
+  <p style="color:var(--text-soft);font-size:0.9rem;margin-top:0.3rem">احصلي على أحدث المنتجات مباشرة في بريدك</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="بريدك الإلكتروني">
+    <button class="btn-primary" style="padding:0.65rem 1.4rem;font-size:0.88rem">اشتركي</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">RAWNAQ COSMO</div>
+  <div class="footer-tagline">جمالك، اختيارنا</div>
+  <div class="footer-links">
+    <a href="#">الرئيسية</a>
+    <a href="#products">المنتجات</a>
+    <a href="#">من نحن</a>
+    <a href="#newsletter">تواصلي معنا</a>
+  </div>
+  <p>© 2025 RAWNAQ Cosmo — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- USER AUTH OVERLAY -->
+<div class="admin-overlay" id="userAuthOverlay">
+  <div class="admin-panel" style="max-width:420px">
+    <div class="admin-header">
+      <h2 id="authTitle"> تسجيل الدخول</h2>
+      <button class="close-btn" onclick="closeUserAuth()">×</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- LOGIN FORM -->
+      <div id="userLoginForm">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input class="login-input" type="email" id="ulEmail" placeholder="example@email.com" style="margin-bottom:0">
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input class="login-input" type="password" id="ulPass" placeholder="كلمة المرور" style="margin-bottom:0" onkeydown="if(event.key==='Enter')doUserLogin()">
+        </div>
+        <div class="login-err" id="ulErr" style="margin-bottom:0.6rem">❌ البريد أو كلمة المرور غلط</div>
+        <button class="login-btn" onclick="doUserLogin()">دخول</button>
+        <p style="text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--text-soft)">
+          مش عندك حساب؟
+          <span onclick="showRegister()" style="color:var(--rose);cursor:pointer;font-weight:700">سجلي هنا</span>
+        </p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="userRegisterForm" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الاسم الأول</label>
+            <input class="login-input" type="text" id="urFirst" placeholder="مثال: منى" style="margin-bottom:0">
+          </div>
+          <div class="form-group">
+            <label>الاسم الأخير</label>
+            <input class="login-input" type="text" id="urLast" placeholder="مثال: أحمد" style="margin-bottom:0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input class="login-input" type="email" id="urEmail" placeholder="example@email.com" style="margin-bottom:0">
+        </div>
+        <div class="form-group">
+          <label>رقم الهاتف(اجباري عشان نتواصل معاك)</label>
+          <input class="login-input" type="tel" id="urPhone" placeholder="01xxxxxxxxx" style="margin-bottom:0">
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input class="login-input" type="password" id="urPass" placeholder="8 أحرف على الأقل" style="margin-bottom:0">
+        </div>
+        <div class="form-group">
+          <label>تأكيد كلمة المرور</label>
+          <input class="login-input" type="password" id="urPass2" placeholder="أعيدي كلمة المرور" style="margin-bottom:0">
+        </div>
+        <div class="login-err" id="urErr" style="margin-bottom:0.6rem">❌ تأكدي من البيانات</div>
+        <button class="login-btn" onclick="doRegister()">إنشاء الحساب</button>
+        <p style="text-align:center;margin-top:1rem;font-size:0.85rem;color:var(--text-soft)">
+          عندك حساب؟
+          <span onclick="showUserLogin()" style="color:var(--rose);cursor:pointer;font-weight:700">سجلي دخول</span>
+        </p>
+      </div>
+
+      <!-- LOGGED IN STATE -->
+      <div id="userLoggedIn" style="display:none;text-align:center;padding:1rem 0">
+        <div style="font-size:3rem;margin-bottom:0.5rem">🌸</div>
+        <div style="font-size:1.1rem;font-weight:700;color:var(--rose-deep)" id="userWelcome">أهلاً!</div>
+        <div style="font-size:0.85rem;color:var(--text-soft);margin-top:0.3rem" id="userEmailDisplay"></div>
+        <button onclick="doUserLogout()" style="margin-top:1.2rem;background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1;border-radius:50px;padding:0.5rem 1.5rem;font-family:'Tajawal',sans-serif;font-size:0.9rem;cursor:pointer">تسجيل الخروج</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2> لوحة تحكم الأدمن</h2>
+      <button class="close-btn" onclick="closeAdmin()">×</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- LOGIN SECTION -->
+      <div id="loginSection">
+        <div class="login-box">
+          <h3>🔒 تسجيل الدخول</h3>
+          <input class="login-input" type="text" id="loginUser" placeholder="اسم المستخدم">
+          <input class="login-input" type="password" id="loginPass" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()">
+          <button class="login-btn" onclick="doLogin()">دخول</button>
+          <div class="login-err" id="loginErr">❌ اسم المستخدم أو كلمة المرور غلط</div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashSection" style="display:none">
+        <div class="admin-tabs">
+          <button class="tab-btn active" onclick="switchTab('add')">➕ إضافة منتج</button>
+          <button class="tab-btn" onclick="switchTab('manage')">📦 إدارة المنتجات</button>
+        </div>
+
+        <!-- ADD PRODUCT TAB -->
+        <div class="admin-section active" id="tab-add">
+          <div class="form-group">
+            <label>اسم المنتج *</label>
+            <input type="text" id="pName" placeholder="مثال: سيروم الكولاجين">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>السعر بالجنيه *</label>
+              <input type="number" id="pPrice" placeholder="250" min="0">
+            </div>
+            <div class="form-group">
+              <label>السعر القديم (اختياري)</label>
+              <input type="number" id="pOldPrice" placeholder="350" min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>الفئة</label>
+              <select id="pCat">
+                <option>العناية بالبشرة</option>
+                <option>العناية بالشعر</option>
+                <option>ميك آب</option>
+                <option>العطور</option>
+                <option>الأظافر</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>التقييم</label>
+              <select id="pStars">
+                <option value="5">★★★★★ — 5 نجوم</option>
+                <option value="4">★★★★☆ — 4 نجوم</option>
+                <option value="3">★★★☆☆ — 3 نجوم</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>صورة المنتج (اختياري)</label>
+            <div style="border:2px dashed #F4C0D1;border-radius:12px;padding:1rem;text-align:center;cursor:pointer;background:#FDF8FA;position:relative" onclick="document.getElementById('imgUpload').click()">
+              <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="previewImg(this)">
+              <div id="imgPreviewWrap">
+                <div style="font-size:2rem;margin-bottom:4px">🖼️</div>
+                <div style="font-size:0.8rem;color:var(--text-soft)">اضغط هنا لرفع صورة المنتج</div>
+                <div style="font-size:0.72rem;color:#bbb;margin-top:2px">JPG, PNG — حجم أقصى 5MB</div>
+              </div>
+              <img id="imgPreview" style="display:none;max-height:130px;max-width:100%;border-radius:8px;margin-top:6px" alt="">
+              <button id="removeImgBtn" onclick="removeImg(event)" style="display:none;position:absolute;top:6px;left:6px;background:#FCEBEB;color:#A32D2D;border:1px solid #F7C1C1;border-radius:6px;padding:2px 8px;font-size:0.72rem;cursor:pointer">✕ حذف</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>أيقونة احتياطية (تظهر لو مفيش صورة)</label>
+            <div class="emoji-grid" id="emojiGrid">
+              <span class="emoji-opt sel" onclick="selEmoji(this,'🧴')">🧴</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'💆‍♀️')">💆‍♀️</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'💄')">💄</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'🌸')">🌸</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'💅')">💅</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'✨')">✨</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'🌿')">🌿</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'🫧')">🫧</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'🪷')">🪷</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'🧖‍♀️')">🧖‍♀️</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'🌺')">🌺</span>
+              <span class="emoji-opt" onclick="selEmoji(this,'💎')">💎</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>شارة على المنتج (اختياري)</label>
+            <input type="text" id="pBadge" placeholder="مثال: جديد، الأحب، خصم">
+          </div>
+          <button class="save-btn" onclick="addProduct()">✓ إضافة المنتج للموقع</button>
+          <div class="success-msg" id="addSuccess">✅ تم إضافة المنتج بنجاح!</div>
+        </div>
+
+        <!-- MANAGE PRODUCTS TAB -->
+        <div class="admin-section" id="tab-manage">
+          <div id="adminProdList">
+            <div class="empty-state">لا يوجد منتجات بعد<br>أضيفي من تبويب "إضافة منتج"</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     ⚙️  إعدادات الأدمن — غيّري هنا فقط ولا تشاركي الملف كما هو
+     ============================================================ */
+  const ADMIN_USERNAME = 'admin';        // ← غيّري اسم المستخدم
+  const ADMIN_PASSWORD = 'rawnaq2026x';   // ← غيّري كلمة المرور
+  /* ============================================================ */
+
+  const WA_NUMBER = '201556774128';
+
+  let products = [];
+  let selectedEmoji = '🧴';
+  let selectedImgData = null;
+
+  /* ---- USER ACCOUNTS (مخزنة في localStorage) ---- */
+  let users = JSON.parse(localStorage.getItem('rawnaq_users') || '[]');
+  let currentUser = JSON.parse(localStorage.getItem('rawnaq_current') || 'null');
+
+  function saveUsers() { localStorage.setItem('rawnaq_users', JSON.stringify(users)); }
+  function saveCurrentUser(u) {
+    currentUser = u;
+    localStorage.setItem('rawnaq_current', JSON.stringify(u));
+    updateNavUser();
+  }
+
+  function updateNavUser() {
+    const btn = document.getElementById('navUserBtn');
+    if (currentUser) {
+      btn.textContent = '👤 ' + currentUser.first;
+      btn.style.background = 'var(--rose-deep)';
+    } else {
+      btn.textContent = '👤 حسابي';
+      btn.style.background = 'var(--rose)';
+    }
+  }
+
+  /* ---- USER AUTH MODAL ---- */
+  function openUserAuth() {
+    document.getElementById('userAuthOverlay').classList.add('open');
+    if (currentUser) showLoggedIn();
+    else showUserLogin();
+  }
+  function closeUserAuth() {
+    document.getElementById('userAuthOverlay').classList.remove('open');
+  }
+  function showUserLogin() {
+    document.getElementById('authTitle').textContent = '👤 تسجيل الدخول';
+    document.getElementById('userLoginForm').style.display = 'block';
+    document.getElementById('userRegisterForm').style.display = 'none';
+    document.getElementById('userLoggedIn').style.display = 'none';
+    document.getElementById('ulErr').style.display = 'none';
+  }
+  function showRegister() {
+    document.getElementById('authTitle').textContent = '✨ إنشاء حساب جديد';
+    document.getElementById('userLoginForm').style.display = 'none';
+    document.getElementById('userRegisterForm').style.display = 'block';
+    document.getElementById('userLoggedIn').style.display = 'none';
+    document.getElementById('urErr').style.display = 'none';
+  }
+  function showLoggedIn() {
+    document.getElementById('authTitle').textContent = '🌸 حسابي';
+    document.getElementById('userLoginForm').style.display = 'none';
+    document.getElementById('userRegisterForm').style.display = 'none';
+    document.getElementById('userLoggedIn').style.display = 'block';
+    document.getElementById('userWelcome').textContent = 'أهلاً، ' + currentUser.first + '!';
+    document.getElementById('userEmailDisplay').textContent = currentUser.email;
+  }
+
+  function doUserLogin() {
+    const email = document.getElementById('ulEmail').value.trim().toLowerCase();
+    const pass  = document.getElementById('ulPass').value;
+    const found = users.find(u => u.email === email && u.pass === pass);
+    if (found) {
+      saveCurrentUser(found);
+      showLoggedIn();
+    } else {
+      document.getElementById('ulErr').style.display = 'block';
+    }
+  }
+
+  function doRegister() {
+    const first = document.getElementById('urFirst').value.trim();
+    const last  = document.getElementById('urLast').value.trim();
+    const email = document.getElementById('urEmail').value.trim().toLowerCase();
+    const phone = document.getElementById('urPhone').value.trim();
+    const pass  = document.getElementById('urPass').value;
+    const pass2 = document.getElementById('urPass2').value;
+    const errEl = document.getElementById('urErr');
+
+    if (!first || !email || !pass) { errEl.textContent = '❌ أكملي الاسم والبريد وكلمة المرور'; errEl.style.display='block'; return; }
+    if (pass.length < 8)           { errEl.textContent = '❌ كلمة المرور أقل من 8 أحرف'; errEl.style.display='block'; return; }
+    if (pass !== pass2)            { errEl.textContent = '❌ كلمتا المرور مش متطابقتين'; errEl.style.display='block'; return; }
+    if (users.find(u => u.email === email)) { errEl.textContent = '❌ البريد ده مسجل قبل كده'; errEl.style.display='block'; return; }
+
+    const newUser = { id: Date.now(), first, last, email, phone, pass };
+    users.push(newUser);
+    saveUsers();
+    saveCurrentUser(newUser);
+    showLoggedIn();
+  }
+
+  function doUserLogout() {
+    saveCurrentUser(null);
+    closeUserAuth();
+  }
+
+  /* ---- ADMIN ---- */
+  function openAdmin() {
+    document.getElementById('adminOverlay').classList.add('open');
+  }
+  function closeAdmin() {
+    document.getElementById('adminOverlay').classList.remove('open');
+  }
+  function doLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value.trim();
+    if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {
+      document.getElementById('loginSection').style.display = 'none';
+      document.getElementById('dashSection').style.display = 'block';
+      document.getElementById('loginErr').style.display = 'none';
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+    }
+  }
+  function switchTab(t) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active', (i === 0 && t === 'add') || (i === 1 && t === 'manage'));
+    });
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('tab-' + t).classList.add('active');
+    if (t === 'manage') renderAdminList();
+  }
+  function selEmoji(el, em) {
+    document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('sel'));
+    el.classList.add('sel');
+    selectedEmoji = em;
+  }
+
+  /* ---- IMAGE UPLOAD ---- */
+  function previewImg(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    if (file.size > 5 * 1024 * 1024) { alert('الصورة أكبر من 5MB، اختاري صورة أصغر'); return; }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      selectedImgData = e.target.result;
+      document.getElementById('imgPreview').src = selectedImgData;
+      document.getElementById('imgPreview').style.display = 'block';
+      document.getElementById('imgPreviewWrap').style.display = 'none';
+      document.getElementById('removeImgBtn').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+  function removeImg(e) {
+    e.stopPropagation();
+    selectedImgData = null;
+    document.getElementById('imgUpload').value = '';
+    document.getElementById('imgPreview').style.display = 'none';
+    document.getElementById('imgPreview').src = '';
+    document.getElementById('imgPreviewWrap').style.display = 'block';
+    document.getElementById('removeImgBtn').style.display = 'none';
+  }
+
+  /* ---- PRODUCTS ---- */
+  function starsHtml(n) { return '★'.repeat(n) + '☆'.repeat(5 - n); }
+
+  function buyOnWhatsApp(name, price) {
+    const msg = encodeURIComponent(`مرحباً، أنا مهتمة بشراء "${name}" بسعر ${price} جنيه من RAWNAQ COSMO 🌸`);
+    window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+  }
+
+  function addProduct() {
+    const name  = document.getElementById('pName').value.trim();
+    const price = document.getElementById('pPrice').value.trim();
+    if (!name || !price) { alert('من فضلك أكملي اسم المنتج والسعر'); return; }
+    products.push({
+      id: Date.now(), name,
+      price: parseInt(price),
+      oldPrice: document.getElementById('pOldPrice').value.trim() || null,
+      cat: document.getElementById('pCat').value,
+      stars: parseInt(document.getElementById('pStars').value),
+      emoji: selectedEmoji,
+      badge: document.getElementById('pBadge').value.trim() || null,
+      img: selectedImgData || null
+    });
+    renderProducts();
+    document.getElementById('pName').value = '';
+    document.getElementById('pPrice').value = '';
+    document.getElementById('pOldPrice').value = '';
+    document.getElementById('pBadge').value = '';
+    removeImg({ stopPropagation: () => {} });
+    const s = document.getElementById('addSuccess');
+    s.style.display = 'block';
+    setTimeout(() => s.style.display = 'none', 2800);
+  }
+
+  function deleteProduct(id) {
+    if (!confirm('هتحذفي المنتج ده؟')) return;
+    products = products.filter(p => p.id !== id);
+    renderProducts();
+    renderAdminList();
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = '';
+    if (products.length === 0) {
+      grid.innerHTML = '<div class="empty-state">لا يوجد منتجات حتى الآن<br>أضيفي منتجاتك من لوحة الأدمن ✨</div>';
+      return;
+    }
+    products.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      const imgContent = p.img
+        ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;display:block">`
+        : `<span style="font-size:2.8rem">${p.emoji}</span>`;
+      card.innerHTML = `
+        <div class="product-img" style="${p.img ? 'padding:0;overflow:hidden' : ''}">
+          ${imgContent}
+          ${p.badge ? `<span class="badge-new">${p.badge}</span>` : ''}
+        </div>
+        <div class="product-info">
+          <div class="stars">${starsHtml(p.stars)}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-brand">${p.cat}</div>
+          <div>
+            ${p.oldPrice ? `<span class="product-old">${parseInt(p.oldPrice)} ج</span>` : ''}
+            <span class="product-price">${p.price} ج</span>
+          </div>
+          <button class="add-btn" onclick="buyOnWhatsApp('${p.name.replace(/'/g,"\\'")}', ${p.price})">🛒 اشتري عبر واتساب</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderAdminList() {
+    const list = document.getElementById('adminProdList');
+    if (products.length === 0) { list.innerHTML = '<div class="empty-state">لا يوجد منتجات بعد</div>'; return; }
+    list.innerHTML = '';
+    products.forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'prod-list-item';
+      const thumb = p.img
+        ? `<img src="${p.img}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0" alt="">`
+        : `<span style="font-size:1.5rem;flex-shrink:0">${p.emoji}</span>`;
+      item.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px">
+          ${thumb}
+          <div>
+            <div class="prod-list-name">${p.name}</div>
+            <div style="font-size:0.72rem;color:var(--text-soft);margin-top:2px">${p.cat} · ${starsHtml(p.stars)}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="prod-list-price">${p.price} ج</span>
+          <button class="del-btn" onclick="deleteProduct(${p.id})">حذف</button>
+        </div>`;
+      list.appendChild(item);
+    });
+  }
+
+  /* ---- CLOSE ON BACKDROP ---- */
+  document.getElementById('adminOverlay').addEventListener('click', function(e) { if (e.target === this) closeAdmin(); });
+  document.getElementById('userAuthOverlay').addEventListener('click', function(e) { if (e.target === this) closeUserAuth(); });
+
+  /* ---- INIT ---- */
+  updateNavUser();
+</script>
+</body>
+</html>
